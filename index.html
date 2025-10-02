@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Documental - Guía Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .icon-red { background: #ff6b6b; }
+        .icon-blue { background: #4ecdc4; }
+        .icon-green { background: #95e1d3; }
+        .icon-purple { background: #a8e6cf; }
+        .icon-orange { background: #ffd93d; }
+        .icon-pink { background: #ff9ff3; }
+
+        .card-title {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .card-content {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .card-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .card-content li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .process-flow {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            margin-right: 15px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .checkbox:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Recomendaciones Generales</h1>
+            <p class="subtitle">Gestión Documental - Colegios Bogotá</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('responsabilidad')">👥 Responsabilidad</button>
+            <button class="tab" onclick="showTab('organizacion')">📁 Organización</button>
+            <button class="tab" onclick="showTab('herramientas')">🛠️ Herramientas</button>
+            <button class="tab" onclick="showTab('buenas-practicas')">✅ Buenas Prácticas</button>
+        </div>
+
+        <div id="responsabilidad" class="content active">
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-red">👤</div>
+                        <div class="card-title">Responsabilidad de todos</div>
+                    </div>
+                    <div class="card-content">
+                        <p>La gestión documental <strong>es responsabilidad de todos</strong>.</p>
+                        <ul>
+                            <li><strong>Actualizar</strong> el archivo durante el año escolar y no dejarlo solo para fin de año</li>
+                            <li>Incluir en el calendario de cada persona <strong>espacios de tiempo para adelantar el archivo</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-blue">✍️</div>
+                        <div class="card-title">Firmas paz y salvos</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Tener en cuenta que cuando se firman paz y salvos, se está <strong>garantizando</strong> que el tema de gestión documental de ese cargo <strong>está al día</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-green">📊</div>
+                        <div class="card-title">Tabla de Retención</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Seguir las indicaciones de <strong>la TRD</strong> para cada <strong>expediente</strong>.</p>
+                        <p style="margin-top: 10px;">Seguir los <strong>modelos de las hojas de control</strong>, que encuentran en el <strong>Drive</strong>, para garantizar el correcto diligenciamiento.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-purple">📋</div>
+                        <div class="card-title">Lineamientos</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Recordar lineamientos gestión documental e indicaciones de Dirección de Desarrollo Socioemocional y Bienestar para archivo:</p>
+                        <ul>
+                            <li><strong>Casos generales:</strong> otras situaciones acompañadas por orientación (se cierran cada año)</li>
+                            <li><strong>Casos específicos:</strong> riesgo RPS (se cierran cuando el estudiante se retire o se gradúe)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-orange">⚠️</div>
+                        <div class="card-title">Archivo pendiente</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Tener en cuenta los últimos ajustes que hizo la SED para gestión documental.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="organizacion" class="content">
+            <div class="process-flow">
+                <h2 style="margin-bottom: 25px; color: #667eea;">📂 Organización de Archivos</h2>
+                
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Nombre de carpeta, en FUID y en hoja de control</div>
+                        <p>Los estudiantes son graduados o se retiraron.</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Documentación de la carpeta de cada estudiante</div>
+                        <p>Se archiva en <strong>orden cronológico</strong>, incluye cuando cambió de grado o TI y luego a CC.</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Documentos en hoja de control</div>
+                        <p>No son "documento de identidad", debe ser:</p>
+                        <ul style="margin-top: 10px;">
+                            <li>"FOTOCOPIA REGISTRO CIVIL"</li>
+                            <li>"FOTOCOPIA TARJETA DE IDENTIDAD"</li>
+                            <li>"FOTOCOPIA CÉDULA DE CIUDADANÍA", etc.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Expedientes organizados cronológicamente</div>
+                        <p>La <strong>revisión final</strong> de cada expediente incluye asegurar que la documentación esté ordenada correctamente, ya sea de forma <strong>cronológica o alfabética</strong>, según corresponda.</p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Registro del nombre completo del colegio</div>
+                        <p>Se debe registrar el nombre completo del colegio tanto en la tapa de la carpeta como en la hoja de control.</p>
+                        <p style="margin-top: 8px;"><em>Ej. Jaime Hernando Garzón Forero IED</em></p>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">No dividir tipo documental</div>
+                        <p>Se debe cuidar de no dividir un tipo documental en la apertura de los nuevos tomos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="herramientas" class="content">
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-pink">🗂️</div>
+                        <div class="card-title">Últimas versiones formatos</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Utilizar últimas versiones para hoja de control y para FUID.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-blue">📆</div>
+                        <div class="card-title">Separador de fechas</div>
+                    </div>
+                    <div class="card-content">
+                        <p><span class="highlight">A partir de 2025</span>, el símbolo para separar todas las fechas debe ser guion medio "-" en lugar de la barra inclinada "/".</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-green">☁️</div>
+                        <div class="card-title">Hojas de control en Word</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Subir las <strong>hojas de control</strong> en <strong>Word</strong> en el <strong>Drive</strong> compartido desde la oficina central.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon icon-purple">📊</div>
+                        <div class="card-title">FUID en Excel</div>
+                    </div>
+                    <div class="card-content">
+                        <p>Subir en <strong>Excel</strong> el <strong>FUID</strong> (consolidado del colegio) en el <strong>Drive</strong> compartido desde la oficina central (no es por áreas).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="buenas-practicas" class="content">
+            <div class="checklist">
+                <h2 style="margin-bottom: 25px; color: #667eea;">✅ Buenas Prácticas</h2>
+                
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Seguir instrucciones para nombrar archivos</div>
+                        <p>Antes de subir al Drive los documentos, seguir las <strong>instrucciones para nombrar los archivos</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">No dejar carpetas en piso</div>
+                        <p><strong>No dejar</strong> las carpetas en piso.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Usar pestaña de seguridad</div>
+                        <p>Cuando sea necesario el uso de ganchos metálicos de manera provisional, se debe dejar una <strong>pestaña de seguridad</strong> esto con el fin de evitar que con el tiempo el gancho se oxide y se deteriore el documento. Cuando ya se pasa la carpeta a archivo histórico no puede tener estos elementos metálicos.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+    <div class="checkbox"></div>
+    <div>
+        <div class="step-title">Modificar archivos directamente en Drive</div>
+        <p>
+            Toda modificación a las hojas de control y FUID una vez subidos al Drive compartido debe hacerse 
+            directamente en el archivo del Drive compartido por Oficina Central. 
+            Evita usar copias locales para prevenir versiones desactualizadas.
+        </p>
+    </div>
+</div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Establecer tiempos de entrega</div>
+                        <p>Cada colegio debe establecer con secretaría académica el tiempo de entrega de <strong>todas las incapacidades y soportes de inasistencias</strong>, dado que todos los meses se presentan retiros y deben quedar archivadas en las historias académicas de los estudiantes y no se puede dejar el cierre de estas para finales de año.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Diligenciar con esfero negro</div>
+                        <p>Todos los documentos se <strong>diligencian con esfero de tinta negra</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">No utilizar ciertos instrumentos</div>
+                        <p>En ningún documento se debe utilizar <strong>corrector, resaltador, micropunta</strong>, pluma estilográfica, esfero gel, esfero escarchado, entre otros.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Cerrar espacios no diligenciados</div>
+                        <p>Se debe tener el cuidado de <strong>cerrar los espacios no diligenciados</strong> en todos los documentos que aplique.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Verificar márgenes antes de imprimir</div>
+                        <p>Antes de imprimir cualquier documento, verificar que el <strong>margen del lado izquierdo sea mínimo de 2.5-3 cm</strong> con el fin de que <strong>no se elimine información</strong> cuando se realice el <strong>proceso de perforación</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Imprimir a dos caras cuando sea posible</div>
+                        <p>En la medida de lo posible hacer la impresión de los documentos a las dos caras del papel para aprovecharlo al máximo (hojas de control, actas etc.).</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Foliación correcta</div>
+                        <p>Foliación: En los casos que sea necesario borrar la foliación, ésta debe quedar bien borrada asegurando que <strong>no se vea el número anterior</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox"></div>
+                    <div>
+                        <div class="step-title">Uso de tapas carpetas plastificadas</div>
+                        <p>Tapas carpetas plastificadas: En caso de que se empiece a borrar la información, se debe volver a escribir y debe quedar completamente legible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('checkbox')) {
+                if (e.target.style.background === 'rgb(102, 126, 234)') {
+                    e.target.style.background = '';
+                    e.target.innerHTML = '';
+                } else {
+                    e.target.style.background = '#667eea';
+                    e.target.innerHTML = '✓';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
